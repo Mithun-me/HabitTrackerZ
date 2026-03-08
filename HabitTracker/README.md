@@ -43,3 +43,18 @@ npm run dev
 # Start the server first, then in another terminal:
 npm test
 ```
+
+## 🌐 Deploy to Render
+
+1. Push this `HabitTracker` folder to a GitHub repository.
+2. In Render, choose **New +** → **Blueprint**.
+3. Connect your repository and select this project.
+4. Render will detect `render.yaml` and use:
+	- Build command: `npm install`
+	- Start command: `npm run start`
+5. After deploy, open the generated public URL.
+
+### Notes
+
+- The app already uses `process.env.PORT`, so it works on Render without code changes.
+- Data is currently stored in local JSON files under `data/`; on free cloud instances this storage is ephemeral.
