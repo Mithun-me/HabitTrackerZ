@@ -1,60 +1,159 @@
-# 🎯 Habit Tracker API
+# HabitFlow (Node.js Habit Tracker)
 
-A simple Node.js REST API for tracking daily habits. Built with **zero dependencies** using only Node.js built-in modules.
+A full-featured habit tracking API and static web app built with Node.js core modules.
 
-## 📁 Project Structure
+## Features
 
-```
+- Habit CRUD with streaks, completion history, reminders, notes, analytics, templates, import/export, and gamification
+- Authentication and profile APIs
+- Notifications APIs
+- Weekly email settings, preview, and test report APIs
+- Collaborative group APIs (overview, activity, groups, leaderboard, shared habits)
+- AI helper APIs (suggestions, category detection, recommendations, trending, analysis)
+- Static frontend served from the public folder
+
+## Project Structure
+
+```text
 HabitTracker/
+├── data/
+│   ├── habits.json
+│   ├── users.json
+│   ├── notifications.json
+│   ├── emailSettings.json
+│   └── collaborative.json
+├── public/
+│   ├── index.html
+│   ├── app.js
+│   ├── ai-ui.js
+│   ├── styles.css
+│   ├── manifest.json
+│   └── sw.js
 ├── src/
-│   ├── index.js              # Entry point & server setup
+│   ├── index.js
 │   ├── routes/
-│   │   └── habitRoutes.js    # Habit API route handlers
+│   │   └── habitRoutes.js
 │   └── utils/
-│       └── helpers.js         # Utility functions
+│       ├── aiEngine.js
+│       ├── authMiddleware.js
+│       ├── collaborative.js
+│       ├── db.js
+│       ├── emailService.js
+│       ├── gamification.js
+│       ├── helpers.js
+│       └── streaksComparison.js
 ├── tests/
-│   └── habits.test.js         # API tests
+│   └── habits.test.js
 ├── package.json
-├── .gitignore
-└── README.md
+├── package-lock.json
+└── render.yaml
 ```
 
-## 🚀 Getting Started
+## Requirements
+
+- Node.js 18+ (or newer)
+- npm
+
+## Run Locally
 
 ```bash
-# Start the server
-npm start
-
-# Start in dev mode (auto-restart on changes)
-npm run dev
+npm install
+npm run start
 ```
 
-## 📋 API Endpoints
+Server starts on:
+- App: http://localhost:3000
+- Main API group: http://localhost:3000/api/habits
 
-| Method | Endpoint           | Description        |
-|--------|--------------------|--------------------|
-| GET    | `/api/habits`      | List all habits    |
-| POST   | `/api/habits`      | Create a new habit |
-| DELETE | `/api/habits/:id`  | Delete a habit     |
-
-## 🧪 Running Tests
+## Scripts
 
 ```bash
-# Start the server first, then in another terminal:
-npm test
+npm run start   # Start server
+npm run dev     # Start with watch mode
+npm run test    # Run node:test suite
 ```
 
-## 🌐 Deploy to Render
+## API Overview
 
-1. Push this `HabitTracker` folder to a GitHub repository.
-2. In Render, choose **New +** → **Blueprint**.
-3. Connect your repository and select this project.
-4. Render will detect `render.yaml` and use:
-	- Build command: `npm install`
-	- Start command: `npm run start`
-5. After deploy, open the generated public URL.
+### Habits
 
-### Notes
+- GET /api/habits
+- GET /api/habits/templates
+- GET /api/habits/export
+- POST /api/habits/import
+- POST /api/habits/reorder
+- GET /api/habits/gamification
+- GET /api/habits/analytics
+- GET /api/habits/:id
+- POST /api/habits/:id/notes
+- DELETE /api/habits/:id/notes/:noteId
+- POST /api/habits
+- PATCH /api/habits/:id/toggle
+- PUT /api/habits/:id
+- DELETE /api/habits/:id
 
-- The app already uses `process.env.PORT`, so it works on Render without code changes.
-- Data is currently stored in local JSON files under `data/`; on free cloud instances this storage is ephemeral.
+### Auth
+
+- POST /api/auth/register
+- POST /api/auth/login
+- GET /api/auth/me
+- PUT /api/auth/profile
+
+### Email
+
+- GET /api/email/settings
+- PUT /api/email/settings
+- GET /api/email/preview
+- POST /api/email/test
+
+### Streaks
+
+- GET /api/streaks/comparison
+
+### Notifications
+
+- GET /api/notifications
+- GET /api/notifications/unread-count
+- PATCH /api/notifications/:id/read
+- POST /api/notifications/mark-all-read
+
+### Collaboration
+
+- GET /api/collab/overview
+- GET /api/collab/activity?groupId=<id>
+- POST /api/collab/groups
+- POST /api/collab/groups/join
+- Additional group endpoints are available under /api/collab/groups/*
+
+### AI
+
+- GET /api/ai/suggestions?q=<text>&limit=<n>
+- GET /api/ai/detect-category?name=<habit>
+- GET /api/ai/recommendations
+- GET /api/ai/trending
+- POST /api/ai/analyze
+
+## Tests
+
+The current test file targets habit routes at http://localhost:3000.
+
+```bash
+# terminal 1
+npm run start
+
+# terminal 2
+npm run test
+```
+
+## Deploy to Render
+
+This project includes a Render Blueprint file: render.yaml.
+
+1. Push this folder to GitHub.
+2. In Render, select New +, then Blueprint.
+3. Connect your repository.
+4. Render reads render.yaml and deploys automatically.
+
+Notes:
+- The server already uses process.env.PORT.
+- Data is persisted in local JSON files under data/, which is ephemeral on many free cloud instances.
