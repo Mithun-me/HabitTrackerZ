@@ -1,0 +1,60 @@
+{
+  "notifications": [
+    {
+      "id": 5,
+      "userId": "2",
+      "type": "achievement",
+      "title": "🚀 Getting Started!",
+      "message": "5 habits! Keep building!",
+      "icon": "🚀",
+      "read": true,
+      "actionUrl": null,
+      "createdAt": "2026-03-06T04:00:15.742Z"
+    },
+    {
+      "id": 4,
+      "userId": "guest",
+      "type": "achievement",
+      "title": "🎉 First Step!",
+      "message": "You created your first habit!",
+      "icon": "👣",
+      "read": true,
+      "actionUrl": null,
+      "createdAt": "2026-03-04T18:37:53.050Z"
+    },
+    {
+      "id": 3,
+      "userId": "4",
+      "type": "achievement",
+      "title": "🎉 Welcome to HabitFlow!",
+      "message": "Your account is ready. Start by creating habits — we added 3 starters for you!",
+      "icon": "🚀",
+      "read": false,
+      "actionUrl": null,
+      "createdAt": "2026-03-04T17:54:06.193Z"
+    },
+    {
+      "id": 2,
+      "userId": "3",
+      "type": "achievement",
+      "title": "🎉 Perfect Day!",
+      "message": "All 3 habits completed! +100 XP!",
+      "icon": "🌈",
+      "read": true,
+      "actionUrl": null,
+      "createdAt": "2026-03-04T17:52:57.913Z"
+    },
+    {
+      "id": 1,
+      "userId": "3",
+      "type": "achievement",
+      "title": "🎉 Welcome to HabitFlow!",
+      "message": "Your account is ready. Start by creating habits — we added 3 starters for you!",
+      "icon": "🚀",
+      "read": true,
+      "actionUrl": null,
+      "createdAt": "2026-03-04T17:52:40.810Z"
+    }
+  ],
+  "nextId": 6
+}

@@ -1,0 +1,41 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alex",
+      "email": "alex@test.com",
+      "passwordHash": "e49f6c30f2fae2d71cd68b2f8fd6be9bb8e0b2412fdfc3283c7704a2922b97ce313a0f5c967c7b7e9669112f815c4e03a6ccc5dd807c6818309d7b73216728ca",
+      "passwordSalt": "d9672781504c55e655c930e3aa3bc9cf",
+      "createdAt": "2026-03-04T11:00:21.461Z",
+      "avatar": "A"
+    },
+    {
+      "id": 2,
+      "name": "Mithun",
+      "email": "itsmemithun07@gmail.com",
+      "passwordHash": "5fe1d2d42cfbc69167e7bf50e2456ffec41ee8587e5259680c38f18f56fbce3c3fe0f2490aea0eced35c164dda534f14ee1a34b0b935aeb50de32bd6b60b2301",
+      "passwordSalt": "2ab65b205185d669073bd9fd0de50dad",
+      "createdAt": "2026-03-04T17:28:46.237Z",
+      "avatar": "M"
+    },
+    {
+      "id": 3,
+      "name": "TestUser",
+      "email": "test@test.com",
+      "passwordHash": "6065e44d7594af350b3ca49081534bd97210416d442a3b78b93977818393113f26cfde7bcdf140e41d1ca87eddcd3361eff3334607970e5573873f7e3674bc6d",
+      "passwordSalt": "d6e83549aa41ee675711d425fe63809a",
+      "createdAt": "2026-03-04T17:52:40.810Z",
+      "avatar": "T"
+    },
+    {
+      "id": 4,
+      "name": "FreshUser",
+      "email": "fresh@test.com",
+      "passwordHash": "646341f45d27dbf028b52536838c461354977e7e196b9d9c943fede3f97878691c579499724354e6090b76e8ed5338553afe0eedde9de16e0b963204e51f0016",
+      "passwordSalt": "51bb26bfff179bc99c77e8de6df99dec",
+      "createdAt": "2026-03-04T17:54:06.193Z",
+      "avatar": "F"
+    }
+  ],
+  "nextId": 5
+}

@@ -1,0 +1,316 @@
+{
+  "groups": [
+    {
+      "id": 1,
+      "name": "Morning Crew",
+      "description": "Early risers building habits together",
+      "inviteCode": "1EA582EB",
+      "createdAt": "2026-03-04T12:50:55.197Z",
+      "members": [
+        {
+          "name": "Alex",
+          "avatar": "A",
+          "role": "admin",
+          "joinedAt": "2026-03-04T12:50:55.197Z",
+          "xp": 25,
+          "streakDays": 1,
+          "completionsThisWeek": 1
+        },
+        {
+          "name": "Jordan",
+          "avatar": "J",
+          "role": "member",
+          "joinedAt": "2026-03-04T12:51:10.269Z",
+          "xp": 25,
+          "streakDays": 1,
+          "completionsThisWeek": 1
+        },
+        {
+          "name": "Sam",
+          "avatar": "S",
+          "role": "member",
+          "joinedAt": "2026-03-04T12:51:10.279Z",
+          "xp": 0,
+          "streakDays": 0,
+          "completionsThisWeek": 0
+        }
+      ],
+      "sharedHabitIds": [
+        1,
+        2
+      ],
+      "challenges": [
+        {
+          "id": 1772628670323,
+          "name": "7-Day Meditation Sprint",
+          "description": "Meditate every day for a week!",
+          "targetDays": 7,
+          "habitName": "",
+          "startDate": "2026-03-04",
+          "endDate": "2026-03-11",
+          "createdBy": "Alex",
+          "participants": [
+            {
+              "name": "Alex",
+              "avatar": "A",
+              "progress": 0,
+              "completed": false
+            },
+            {
+              "name": "Jordan",
+              "avatar": "J",
+              "progress": 0,
+              "completed": false
+            },
+            {
+              "name": "Sam",
+              "avatar": "S",
+              "progress": 0,
+              "completed": false
+            }
+          ],
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Mithun",
+      "description": "Test",
+      "inviteCode": "097A61F2",
+      "createdAt": "2026-03-05T10:41:04.982Z",
+      "members": [
+        {
+          "name": "You",
+          "avatar": "Y",
+          "role": "admin",
+          "joinedAt": "2026-03-05T10:41:04.982Z",
+          "xp": 0,
+          "streakDays": 0,
+          "completionsThisWeek": 0
+        }
+      ],
+      "sharedHabitIds": [],
+      "challenges": []
+    },
+    {
+      "id": 3,
+      "name": "Yest",
+      "description": "Tes",
+      "inviteCode": "66A5EE7A",
+      "createdAt": "2026-03-05T10:41:42.873Z",
+      "members": [
+        {
+          "name": "You",
+          "avatar": "Y",
+          "role": "admin",
+          "joinedAt": "2026-03-05T10:41:42.873Z",
+          "xp": 0,
+          "streakDays": 0,
+          "completionsThisWeek": 0
+        }
+      ],
+      "sharedHabitIds": [],
+      "challenges": []
+    }
+  ],
+  "invites": [],
+  "sharedHabits": [
+    {
+      "id": 1,
+      "groupId": 1,
+      "name": "Morning Meditation",
+      "description": "15 minutes of mindful meditation",
+      "frequency": "daily",
+      "category": "mindfulness",
+      "createdAt": "2026-03-04T12:51:10.288Z",
+      "createdBy": "Alex",
+      "memberProgress": [
+        {
+          "name": "Alex",
+          "avatar": "A",
+          "completions": [
+            "2026-03-04"
+          ],
+          "streak": 1,
+          "bestStreak": 1,
+          "totalCompletions": 1,
+          "completedToday": true
+        },
+        {
+          "name": "Jordan",
+          "avatar": "J",
+          "completions": [
+            "2026-03-04"
+          ],
+          "streak": 1,
+          "bestStreak": 1,
+          "totalCompletions": 1,
+          "completedToday": true
+        },
+        {
+          "name": "Sam",
+          "avatar": "S",
+          "completions": [],
+          "streak": 0,
+          "bestStreak": 0,
+          "totalCompletions": 0,
+          "completedToday": false
+        }
+      ],
+      "cheers": [],
+      "milestone": 21
+    },
+    {
+      "id": 2,
+      "groupId": 1,
+      "name": "Read 30 Minutes",
+      "description": "Read a book together",
+      "frequency": "daily",
+      "category": "learning",
+      "createdAt": "2026-03-04T12:51:10.298Z",
+      "createdBy": "Jordan",
+      "memberProgress": [
+        {
+          "name": "Alex",
+          "avatar": "A",
+          "completions": [],
+          "streak": 0,
+          "bestStreak": 0,
+          "totalCompletions": 0,
+          "completedToday": false
+        },
+        {
+          "name": "Jordan",
+          "avatar": "J",
+          "completions": [],
+          "streak": 0,
+          "bestStreak": 0,
+          "totalCompletions": 0,
+          "completedToday": false
+        },
+        {
+          "name": "Sam",
+          "avatar": "S",
+          "completions": [],
+          "streak": 0,
+          "bestStreak": 0,
+          "totalCompletions": 0,
+          "completedToday": false
+        }
+      ],
+      "cheers": [],
+      "milestone": 30
+    }
+  ],
+  "activityFeed": [
+    {
+      "id": 1772707302873,
+      "type": "group_created",
+      "groupId": 3,
+      "groupName": "Yest",
+      "userName": "You",
+      "userAvatar": "Y",
+      "message": "created the group \"Yest\"",
+      "timestamp": "2026-03-05T10:41:42.873Z"
+    },
+    {
+      "id": 1772707264982,
+      "type": "group_created",
+      "groupId": 2,
+      "groupName": "Mithun",
+      "userName": "You",
+      "userAvatar": "Y",
+      "message": "created the group \"Mithun\"",
+      "timestamp": "2026-03-05T10:41:04.982Z"
+    },
+    {
+      "id": 1772628670323,
+      "type": "challenge_created",
+      "groupId": 1,
+      "groupName": "Morning Crew",
+      "userName": "Alex",
+      "userAvatar": "A",
+      "message": "started a new challenge: \"7-Day Meditation Sprint\" — 7 days!",
+      "timestamp": "2026-03-04T12:51:10.323Z"
+    },
+    {
+      "id": 1772628670314,
+      "type": "habit_completed",
+      "groupId": 1,
+      "groupName": "Morning Crew",
+      "userName": "Jordan",
+      "userAvatar": "J",
+      "habitName": "Morning Meditation",
+      "streak": 1,
+      "message": "completed \"Morning Meditation\" — 1 day streak 🔥",
+      "timestamp": "2026-03-04T12:51:10.314Z"
+    },
+    {
+      "id": 1772628670306,
+      "type": "habit_completed",
+      "groupId": 1,
+      "groupName": "Morning Crew",
+      "userName": "Alex",
+      "userAvatar": "A",
+      "habitName": "Morning Meditation",
+      "streak": 1,
+      "message": "completed \"Morning Meditation\" — 1 day streak 🔥",
+      "timestamp": "2026-03-04T12:51:10.306Z"
+    },
+    {
+      "id": 1772628670298,
+      "type": "habit_shared",
+      "groupId": 1,
+      "groupName": "Morning Crew",
+      "userName": "Jordan",
+      "userAvatar": "J",
+      "habitName": "Read 30 Minutes",
+      "message": "shared \"Read 30 Minutes\" with the group",
+      "timestamp": "2026-03-04T12:51:10.298Z"
+    },
+    {
+      "id": 1772628670288,
+      "type": "habit_shared",
+      "groupId": 1,
+      "groupName": "Morning Crew",
+      "userName": "Alex",
+      "userAvatar": "A",
+      "habitName": "Morning Meditation",
+      "message": "shared \"Morning Meditation\" with the group",
+      "timestamp": "2026-03-04T12:51:10.288Z"
+    },
+    {
+      "id": 1772628670279,
+      "type": "member_joined",
+      "groupId": 1,
+      "groupName": "Morning Crew",
+      "userName": "Sam",
+      "userAvatar": "S",
+      "message": "joined \"Morning Crew\"",
+      "timestamp": "2026-03-04T12:51:10.279Z"
+    },
+    {
+      "id": 1772628670269,
+      "type": "member_joined",
+      "groupId": 1,
+      "groupName": "Morning Crew",
+      "userName": "Jordan",
+      "userAvatar": "J",
+      "message": "joined \"Morning Crew\"",
+      "timestamp": "2026-03-04T12:51:10.269Z"
+    },
+    {
+      "id": 1772628655197,
+      "type": "group_created",
+      "groupId": 1,
+      "groupName": "Morning Crew",
+      "userName": "Alex",
+      "userAvatar": "A",
+      "message": "created the group \"Morning Crew\"",
+      "timestamp": "2026-03-04T12:50:55.197Z"
+    }
+  ],
+  "nextGroupId": 4,
+  "nextSharedId": 3
+}

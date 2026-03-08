@@ -1,0 +1,259 @@
+{
+  "habits": [
+    {
+      "id": 1,
+      "name": "Morning Exercise",
+      "frequency": "daily",
+      "category": "health",
+      "streak": 1,
+      "bestStreak": 1,
+      "totalCompletions": 1,
+      "description": "Get moving first thing",
+      "userId": "3",
+      "completedToday": false,
+      "createdAt": "2026-03-04T17:52:40.853Z",
+      "completionHistory": [
+        "2026-03-04"
+      ],
+      "notes": [],
+      "reminder": null
+    },
+    {
+      "id": 2,
+      "name": "Read 30 minutes",
+      "frequency": "daily",
+      "category": "learning",
+      "streak": 1,
+      "bestStreak": 1,
+      "totalCompletions": 1,
+      "description": "Feed your mind daily",
+      "userId": "3",
+      "completedToday": false,
+      "createdAt": "2026-03-04T17:52:40.853Z",
+      "completionHistory": [
+        "2026-03-04"
+      ],
+      "notes": [],
+      "reminder": null
+    },
+    {
+      "id": 3,
+      "name": "Meditate",
+      "frequency": "daily",
+      "category": "mindfulness",
+      "streak": 1,
+      "bestStreak": 1,
+      "totalCompletions": 1,
+      "description": "Find inner peace",
+      "userId": "3",
+      "completedToday": false,
+      "createdAt": "2026-03-04T17:52:40.853Z",
+      "completionHistory": [
+        "2026-03-04"
+      ],
+      "notes": [],
+      "reminder": null
+    },
+    {
+      "id": 4,
+      "name": "Morning Exercise",
+      "frequency": "daily",
+      "category": "health",
+      "streak": 4,
+      "bestStreak": 4,
+      "totalCompletions": 4,
+      "description": "Get moving first thing",
+      "userId": "2",
+      "completedToday": true,
+      "createdAt": "2026-03-04T17:53:24.763Z",
+      "completionHistory": [
+        "2026-03-04",
+        "2026-03-05",
+        "2026-03-06",
+        "2026-03-08"
+      ],
+      "notes": [],
+      "reminder": null
+    },
+    {
+      "id": 5,
+      "name": "Read 30 minutes",
+      "frequency": "daily",
+      "category": "learning",
+      "streak": 2,
+      "bestStreak": 2,
+      "totalCompletions": 2,
+      "description": "Feed your mind daily",
+      "userId": "2",
+      "completedToday": false,
+      "createdAt": "2026-03-04T17:53:24.763Z",
+      "completionHistory": [
+        "2026-03-05",
+        "2026-03-06"
+      ],
+      "notes": [],
+      "reminder": null
+    },
+    {
+      "id": 6,
+      "name": "Meditate",
+      "frequency": "daily",
+      "category": "mindfulness",
+      "streak": 3,
+      "bestStreak": 3,
+      "totalCompletions": 3,
+      "description": "Find inner peace",
+      "userId": "2",
+      "completedToday": false,
+      "createdAt": "2026-03-04T17:53:24.763Z",
+      "completionHistory": [
+        "2026-03-04",
+        "2026-03-05",
+        "2026-03-06"
+      ],
+      "notes": [],
+      "reminder": null
+    },
+    {
+      "id": 7,
+      "name": "Morning Exercise",
+      "frequency": "daily",
+      "category": "health",
+      "streak": 1,
+      "bestStreak": 1,
+      "totalCompletions": 1,
+      "description": "Get moving first thing",
+      "userId": "4",
+      "completedToday": false,
+      "createdAt": "2026-03-04T17:54:06.235Z",
+      "completionHistory": [
+        "2026-03-04"
+      ],
+      "notes": [],
+      "reminder": null
+    },
+    {
+      "id": 8,
+      "name": "Read 30 minutes",
+      "frequency": "daily",
+      "category": "learning",
+      "streak": 0,
+      "bestStreak": 0,
+      "totalCompletions": 0,
+      "description": "Feed your mind daily",
+      "userId": "4",
+      "completedToday": false,
+      "createdAt": "2026-03-04T17:54:06.235Z",
+      "completionHistory": [],
+      "notes": [],
+      "reminder": null
+    },
+    {
+      "id": 9,
+      "name": "Meditate",
+      "frequency": "daily",
+      "category": "mindfulness",
+      "streak": 0,
+      "bestStreak": 0,
+      "totalCompletions": 0,
+      "description": "Find inner peace",
+      "userId": "4",
+      "completedToday": false,
+      "createdAt": "2026-03-04T17:54:06.235Z",
+      "completionHistory": [],
+      "notes": [],
+      "reminder": null
+    },
+    {
+      "id": 10,
+      "name": "Drink 8 Glasses of Water",
+      "frequency": "daily",
+      "category": "health",
+      "completedToday": false,
+      "streak": 0,
+      "bestStreak": 0,
+      "totalCompletions": 0,
+      "createdAt": "2026-03-04T17:54:14.365Z",
+      "completionHistory": [],
+      "reminder": null,
+      "notes": [],
+      "description": "Stay hydrated",
+      "userId": "2"
+    },
+    {
+      "id": 12,
+      "name": "Sleep 8 Hours",
+      "frequency": "weekly",
+      "category": "other",
+      "completedToday": false,
+      "streak": 1,
+      "bestStreak": 1,
+      "totalCompletions": 1,
+      "createdAt": "2026-03-05T10:40:38.153Z",
+      "completionHistory": [
+        "2026-03-06"
+      ],
+      "reminder": null,
+      "notes": [],
+      "description": "Get a full 8 hours of quality sleep",
+      "userId": "guest"
+    },
+    {
+      "id": 13,
+      "name": "Deep Breathing",
+      "frequency": "daily",
+      "category": "mindfulness",
+      "completedToday": true,
+      "streak": 2,
+      "bestStreak": 2,
+      "totalCompletions": 2,
+      "createdAt": "2026-03-06T04:00:15.741Z",
+      "completionHistory": [
+        "2026-03-06",
+        "2026-03-08"
+      ],
+      "reminder": "10:30",
+      "notes": [],
+      "description": "5 minutes of deep breathing exercises",
+      "userId": "2"
+    },
+    {
+      "id": 14,
+      "name": "Sleep 8 Hours",
+      "frequency": "daily",
+      "category": "health",
+      "completedToday": true,
+      "streak": 1,
+      "bestStreak": 1,
+      "totalCompletions": 1,
+      "createdAt": "2026-03-06T09:49:55.555Z",
+      "completionHistory": [
+        "2026-03-08"
+      ],
+      "reminder": null,
+      "notes": [],
+      "description": "Get a full 8 hours of quality sleep",
+      "userId": "2"
+    },
+    {
+      "id": 15,
+      "name": "Yoga Session",
+      "frequency": "daily",
+      "category": "health",
+      "completedToday": true,
+      "streak": 1,
+      "bestStreak": 1,
+      "totalCompletions": 1,
+      "createdAt": "2026-03-06T15:14:26.003Z",
+      "completionHistory": [
+        "2026-03-08"
+      ],
+      "reminder": "20:44",
+      "notes": [],
+      "description": "20-30 minutes of yoga practice",
+      "userId": "2"
+    }
+  ],
+  "nextId": 16,
+  "lastResetDate": "2026-03-08"
+}

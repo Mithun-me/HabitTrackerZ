@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
+  <meta name="theme-color" content="#FF6B6B"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="HabitFlow"/>
+  <meta name="description" content="Track your habits, build streaks, level up your life — together"/>
+  <link rel="manifest" href="manifest.json"/>
+  <title>HabitFlow — Level Up Your Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- AUTH SCREEN -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-bg"></div>
+    <div class="auth-container">
+      <div class="auth-brand"><div class="auth-brand-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="url(#abg)"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="abg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFE66D"/></linearGradient></defs></svg></div><span class="auth-brand-name">HabitFlow</span></div>
+      <div class="auth-card" id="loginCard">
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to continue your habit journey</p>
+        <form id="loginForm">
+          <div class="auth-field"><label>Email</label><input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email"/></div>
+          <div class="auth-field"><label>Password</label><input type="password" id="loginPassword" placeholder="Enter password" required autocomplete="current-password"/></div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        </form>
+        <div class="auth-footer">Don't have an account? <a href="#" onclick="showAuthCard('register');return false">Sign Up</a></div>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="btn btn-ghost btn-full" onclick="skipAuth()">Continue as Guest</button>
+      </div>
+      <div class="auth-card hidden" id="registerCard">
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-subtitle">Start building better habits today</p>
+        <form id="registerForm">
+          <div class="auth-field"><label>Name</label><input type="text" id="regName" placeholder="Your name" required autocomplete="name"/></div>
+          <div class="auth-field"><label>Email</label><input type="email" id="regEmail" placeholder="you@example.com" required autocomplete="email"/></div>
+          <div class="auth-field"><label>Password</label><input type="password" id="regPassword" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password"/><div class="password-strength" id="passwordStrength"><div class="strength-bar" id="strengthBar"></div></div></div>
+          <div class="auth-field"><label>Confirm Password</label><input type="password" id="regConfirm" placeholder="Confirm password" required autocomplete="new-password"/></div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+        <div class="auth-footer">Already have an account? <a href="#" onclick="showAuthCard('login');return false">Sign In</a></div>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="btn btn-ghost btn-full" onclick="skipAuth()">Continue as Guest</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="app-layout hidden" id="appLayout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="url(#bg)"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="bg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#FF6B6B"/><stop offset="1" stop-color="#FFE66D"/></linearGradient></defs></svg></div>
+        <span class="brand-name">HabitFlow</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="sidebar-user" id="sidebarUser" onclick="switchView('profile');closeMobileSidebar()">
+        <div class="sidebar-avatar" id="sidebarAvatar">G</div>
+        <div class="sidebar-user-info"><span class="sidebar-user-name" id="sidebarUserName">Guest</span><span class="sidebar-user-email" id="sidebarUserEmail">guest@habitflow</span></div>
+        <div class="sidebar-user-dropdown" id="sidebarDropdown">
+          <button class="sidebar-dropdown-btn" id="userDropdownBtn" onclick="event.stopPropagation()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="dropdown-menu hidden" id="userDropdownMenu">
+            <button onclick="switchView('profile');closeMobileSidebar()">👤 Profile</button>
+            <button onclick="switchView('emailSettings');closeMobileSidebar()">📧 Email Reports</button>
+            <hr/>
+            <button onclick="logout()">🚪 Logout</button>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-xp-card" id="sidebarXPCard">
+        <div class="sidebar-xp-top"><span class="sidebar-xp-icon" id="sidebarLevelIcon">🌱</span><div class="sidebar-xp-info"><span class="sidebar-xp-level" id="sidebarLevelTitle">Level 1 — Seedling</span><span class="sidebar-xp-amount" id="sidebarXPText">0 XP</span></div></div>
+        <div class="sidebar-xp-bar"><div class="sidebar-xp-fill" id="sidebarXPFill"></div></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">MAIN</div>
+        <button class="nav-item active" data-view="dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></button>
+        <button class="nav-item" data-view="habits"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span>All Habits</span><span class="nav-badge" id="navHabitCount">0</span></button>
+        <button class="nav-item" data-view="today"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Today's Focus</span></button>
+        <button class="nav-item" data-view="streaks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>Streaks</span></button>
+        <button class="nav-item" data-view="collab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span>Collaborative</span></button>
+        <button class="nav-item" data-view="analytics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Analytics</span></button>
+        <button class="nav-item" data-view="gamification"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>XP & Levels</span></button>
+        <div class="nav-section-label">CATEGORIES</div>
+        <button class="nav-item nav-category" data-category="health"><span class="cat-dot" style="background:#4ECDC4"></span><span>Health</span><span class="nav-badge cat-count" data-cat="health">0</span></button>
+        <button class="nav-item nav-category" data-category="learning"><span class="cat-dot" style="background:#45B7D1"></span><span>Learning</span><span class="nav-badge cat-count" data-cat="learning">0</span></button>
+        <button class="nav-item nav-category" data-category="productivity"><span class="cat-dot" style="background:#96CEB4"></span><span>Productivity</span><span class="nav-badge cat-count" data-cat="productivity">0</span></button>
+        <button class="nav-item nav-category" data-category="mindfulness"><span class="cat-dot" style="background:#FFEAA7"></span><span>Mindfulness</span><span class="nav-badge cat-count" data-cat="mindfulness">0</span></button>
+        <button class="nav-item nav-category" data-category="social"><span class="cat-dot" style="background:#DDA0DD"></span><span>Social</span><span class="nav-badge cat-count" data-cat="social">0</span></button>
+        <button class="nav-item nav-category" data-category="other"><span class="cat-dot" style="background:#B0BEC5"></span><span>Other</span><span class="nav-badge cat-count" data-cat="other">0</span></button>
+        <div class="nav-section-label">DATA</div>
+        <button class="nav-item" id="navTemplates"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/><line x1="7" y1="16" x2="17" y2="16"/></svg><span>Templates</span></button>
+        <button class="nav-item" id="navExport"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Export</span></button>
+        <button class="nav-item" id="navImport"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Import</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="progress-ring-wrapper"><svg class="progress-ring" width="48" height="48"><circle class="progress-ring-bg" cx="24" cy="24" r="20"/><circle class="progress-ring-fill" id="sidebarRing" cx="24" cy="24" r="20"/></svg><span class="progress-ring-text" id="sidebarRingText">0%</span></div>
+        <div class="progress-info"><span class="progress-label">Today's Progress</span><span class="progress-detail" id="sidebarProgressDetail">0 of 0 done</span></div>
+      </div>
+    </aside>
+    <header class="mobile-header" id="mobileHeader">
+      <button class="mobile-menu-btn" id="menuToggle" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <span class="mobile-title" id="mobileTitle">Dashboard</span>
+      <div class="mobile-header-actions">
+        <div class="mobile-xp-chip" id="mobileXPChip" onclick="switchView('gamification')"><span class="mobile-xp-icon" id="mobileXPIcon">🌱</span><span class="mobile-xp-val" id="mobileXPVal">Lv.1</span></div>
+        <button class="mobile-icon-btn notif-bell-btn" id="mobileNotifBtn" onclick="toggleNotifPanel()" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="notif-badge" id="mobileNotifBadge" style="display:none">0</span></button>
+        <button class="mobile-icon-btn theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme"><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button>
+      </div>
+    </header>
+    <main class="main-content" id="mainContent">
+      <header class="topbar" id="desktopTopbar">
+        <div class="topbar-left"><h1 class="page-title" id="pageTitle">Dashboard</h1><span class="page-date" id="pageDate"></span></div>
+        <div class="topbar-right">
+          <div class="search-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="searchInput" placeholder="Search habits..."/></div>
+          <button class="btn-icon notif-bell-btn" id="desktopNotifBtn" onclick="toggleNotifPanel()" title="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="notif-badge" id="desktopNotifBadge" style="display:none">0</span></button>
+          <button class="btn-icon theme-toggle" id="themeToggle" title="Toggle Dark Mode"><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button>
+          <button class="btn btn-primary" id="addHabitBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Habit</button>
+        </div>
+      </header>
+      <div class="view active" id="view-dashboard">
+        <div class="xp-dashboard-banner" id="xpDashboardBanner"><div class="xp-banner-left"><div class="xp-banner-icon" id="xpBannerIcon">🌱</div><div class="xp-banner-info"><div class="xp-banner-level" id="xpBannerLevel">Level 1 — Seedling</div><div class="xp-banner-bar"><div class="xp-banner-fill" id="xpBannerFill"></div></div><div class="xp-banner-sub" id="xpBannerSub">0 / 100 XP to next level</div></div></div><div class="xp-banner-right"><div class="xp-banner-total" id="xpBannerTotal">0</div><div class="xp-banner-label">Total XP</div></div></div>
+        <div class="stats-grid">
+          <div class="stat-card stat-total"><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><div class="stat-content"><span class="stat-number" id="statTotal">0</span><span class="stat-label">Total Habits</span></div></div>
+          <div class="stat-card stat-done"><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="stat-content"><span class="stat-number" id="statDone">0</span><span class="stat-label">Done Today</span></div></div>
+          <div class="stat-card stat-streak"><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="stat-content"><span class="stat-number" id="statStreak">0</span><span class="stat-label">Best Streak</span></div></div>
+          <div class="stat-card stat-rate"><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="stat-content"><span class="stat-number" id="statRate">0%</span><span class="stat-label">Today's Rate</span></div></div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="card progress-card"><div class="card-header"><h3>Today's Progress</h3></div><div class="card-body"><div class="big-progress-wrapper"><svg class="big-progress-ring" viewBox="0 0 120 120"><defs><linearGradient id="progGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B6B"/><stop offset="100%" stop-color="#FFE66D"/></linearGradient></defs><circle class="big-ring-bg" cx="60" cy="60" r="52"/><circle class="big-ring-fill" id="bigRingFill" cx="60" cy="60" r="52"/></svg><div class="big-progress-text"><span class="big-progress-pct" id="bigProgressPct">0%</span><span class="big-progress-sub" id="bigProgressSub">0/0 habits</span></div></div></div></div>
+          <div class="card category-card"><div class="card-header"><h3>By Category</h3></div><div class="card-body"><div class="category-bars" id="categoryBars"></div></div></div>
+          <div class="card streak-board-card"><div class="card-header"><h3>🔥 Streak Board</h3></div><div class="card-body"><div class="streak-list" id="streakList"></div></div></div>
+        </div>
+        <div class="card recent-card"><div class="card-header"><h3>Quick Actions — Incomplete Habits</h3><span class="card-header-badge" id="incompleteCount">0 remaining</span></div><div class="card-body"><div class="quick-habits" id="quickHabits"></div></div></div>
+      </div>
+      <div class="view" id="view-habits">
+        <div class="mobile-search-bar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" class="mobile-search-input" id="mobileSearchInput" placeholder="Search habits..."/></div>
+        <div class="view-toolbar"><div class="filter-pills" id="filterPills"><button class="pill active" data-filter="all">All</button><button class="pill" data-filter="active">Active</button><button class="pill" data-filter="completed">Completed</button><button class="pill" data-filter="daily">Daily</button><button class="pill" data-filter="weekly">Weekly</button><button class="pill" data-filter="monthly">Monthly</button></div><div class="view-toggle"><button class="toggle-btn active" data-layout="list" title="List"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></button><button class="toggle-btn" data-layout="grid" title="Grid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button></div></div>
+        <div class="list-header" id="listHeader"><span class="lh-status">Status</span><span class="lh-name">Habit</span><span class="lh-category">Category</span><span class="lh-frequency">Freq</span><span class="lh-streak">Streak</span><span class="lh-actions">Actions</span></div>
+        <div class="habits-container" id="habitsContainer"></div>
+      </div>
+      <div class="view" id="view-today">
+        <div class="today-header-card"><div class="today-greeting"><h2 id="todayGreeting">Good Morning!</h2><p id="todaySubtext">You have <strong id="todayRemaining">0</strong> habits to complete today.</p></div><div class="today-progress-bar-wrapper"><div class="today-progress-bar"><div class="today-progress-fill" id="todayProgressFill"></div></div><span class="today-progress-text" id="todayProgressText">0% complete</span></div></div>
+        <div class="today-sections"><div class="today-section"><h3 class="today-section-title"><span class="section-dot pending"></span>Pending <span class="section-count" id="pendingCount">0</span></h3><div class="today-list" id="todayPending"></div></div><div class="today-section"><h3 class="today-section-title"><span class="section-dot done"></span>Completed <span class="section-count" id="doneCount">0</span></h3><div class="today-list" id="todayCompleted"></div></div></div>
+      </div>
+      <div class="view" id="view-streaks"><div class="streaks-page" id="streaksPage"><div style="text-align:center;padding:60px;color:var(--text-muted)">Loading streaks...</div></div></div>
+      <div class="view" id="view-collab"><div class="collab-page" id="collabPage"><div style="text-align:center;padding:60px;color:var(--text-muted)">Loading collaborative habits...</div></div></div>
+      <div class="view" id="view-analytics">
+        <div class="analytics-overview-grid" id="analyticsOverview"></div>
+        <div class="analytics-grid"><div class="card analytics-card"><div class="card-header"><h3>📊 Completion Rate (30 Days)</h3></div><div class="card-body"><div class="chart-container" id="completionChart"></div></div></div><div class="card analytics-card"><div class="card-header"><h3>🔥 Activity Heatmap</h3></div><div class="card-body"><div class="chart-container" id="heatmapChart"></div></div></div></div>
+        <div class="analytics-grid analytics-grid-3"><div class="card analytics-card"><div class="card-header"><h3>📈 Weekly Trends</h3></div><div class="card-body"><div class="chart-container" id="weeklyChart"></div></div></div><div class="card analytics-card"><div class="card-header"><h3>🎯 Streak Distribution</h3></div><div class="card-body"><div class="chart-container" id="streakChart"></div></div></div><div class="card analytics-card"><div class="card-header"><h3>🏷️ Categories</h3></div><div class="card-body"><div class="chart-container" id="categoryChart"></div></div></div></div>
+      </div>
+      <div class="view" id="view-gamification"><div class="gami-page" id="gamiPage"><div style="text-align:center;padding:60px;color:var(--text-muted)">Loading...</div></div></div>
+      <div class="view" id="view-category"><div class="category-view-header" id="categoryViewHeader"></div><div class="habits-container layout-grid" id="categoryHabits"></div></div>
+      <div class="view" id="view-detail"><div class="detail-page" id="detailPage"></div></div>
+      <div class="view" id="view-profile"><div class="profile-page" id="profilePage"></div></div>
+      <div class="view" id="view-emailSettings"><div class="email-settings-page" id="emailSettingsPage"></div></div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav hidden" id="bottomNav">
+    <button class="bottom-nav-item active" data-view="dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Home</span></button>
+    <button class="bottom-nav-item" data-view="habits"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span>Habits</span></button>
+    <button class="bottom-nav-fab" id="fabAddBtn" aria-label="Add Habit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+    <button class="bottom-nav-item" data-view="collab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span>Groups</span></button>
+    <button class="bottom-nav-item" data-view="today"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Today</span></button>
+  </nav>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="habitModal"><div class="modal"><div class="modal-drag-handle"></div><div class="modal-header"><h3 id="modalTitle">New Habit</h3><button class="modal-close" id="modalClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="habitForm"><input type="hidden" id="formHabitId"/>
+    <div class="form-group"><label for="formName">Habit Name</label>
+      <div class="ai-input-wrapper">
+        <input type="text" id="formName" placeholder="e.g., Morning Run" required autocomplete="off"/>
+        <button type="button" class="ai-suggest-btn" id="aiSuggestBtn" title="Get AI Suggestions">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>✨ AI</span>
+        </button>
+      </div>
+      <div class="ai-suggestions-dropdown" id="aiSuggestionsDropdown"></div>
+      <div class="ai-category-hint" id="aiCategoryHint"></div>
+    </div>
+    <div class="ai-recs-panel" id="aiRecsPanel"></div>
+    <div class="form-group"><label for="formDescription">Description (optional)</label><textarea id="formDescription" placeholder="What does this habit mean to you?" rows="2"></textarea></div><div class="form-row"><div class="form-group"><label for="formFrequency">Frequency</label><select id="formFrequency"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div><div class="form-group"><label for="formCategory">Category</label>
+      <div class="ai-category-wrapper">
+        <select id="formCategory"><option value="health">🏃 Health</option><option value="learning">📚 Learning</option><option value="productivity">💼 Productivity</option><option value="mindfulness">🧘 Mindfulness</option><option value="social">👥 Social</option><option value="other">📌 Other</option></select>
+        <div class="ai-auto-badge" id="aiAutoBadge" style="display:none">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          AI
+        </div>
+      </div>
+    </div></div><div class="form-group"><label for="formReminder">Reminder Time (optional)</label><input type="time" id="formReminder"/></div><div class="modal-actions"><button type="button" class="btn btn-ghost" id="modalCancel">Cancel</button><button type="submit" class="btn btn-primary" id="modalSubmit">Create Habit</button></div></form></div></div>
+  <div class="modal-overlay" id="deleteModal"><div class="modal modal-sm"><div class="modal-drag-handle"></div><div class="modal-header"><h3>Delete Habit</h3><button class="modal-close" id="deleteModalClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><p class="delete-text">Are you sure you want to delete <strong id="deleteHabitName"></strong>? This cannot be undone.</p><div class="modal-actions"><button class="btn btn-ghost" id="deleteCancelBtn">Cancel</button><button class="btn btn-danger" id="deleteConfirmBtn">Delete</button></div></div></div>
+  <div class="modal-overlay" id="templatesModal"><div class="modal modal-lg"><div class="modal-drag-handle"></div><div class="modal-header"><h3>📋 Habit Templates</h3><button class="modal-close" id="templatesModalClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="templates-content"><p class="templates-subtitle">Quick-start with pre-built habits.</p><div class="templates-filters" id="templatesFilters"><button class="pill active" data-tfilter="all">All</button><button class="pill" data-tfilter="health">🏃 Health</button><button class="pill" data-tfilter="learning">📚 Learning</button><button class="pill" data-tfilter="productivity">💼 Productivity</button><button class="pill" data-tfilter="mindfulness">🧘 Mindfulness</button><button class="pill" data-tfilter="social">👥 Social</button></div><div class="templates-grid" id="templatesGrid"></div></div></div></div>
+  <div class="modal-overlay" id="shareModal"><div class="modal modal-sm"><div class="modal-drag-handle"></div><div class="modal-header"><h3>📤 Share Streak</h3><button class="modal-close" id="shareModalClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="share-content" id="shareContent"></div></div></div>
+  <div class="modal-overlay" id="levelUpModal"><div class="modal modal-sm level-up-modal"><div class="level-up-content" id="levelUpContent"></div></div></div>
+  <!-- Collab modals -->
+  <div class="modal-overlay" id="createGroupModal"><div class="modal modal-sm"><div class="modal-drag-handle"></div><div class="modal-header"><h3>👥 Create Group</h3><button class="modal-close" onclick="closeModal('createGroupModal')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="createGroupForm"><div class="form-group"><label>Group Name</label><input type="text" id="groupNameInput" placeholder="e.g., Morning Crew" required/></div><div class="form-group"><label>Description</label><textarea id="groupDescInput" placeholder="What's this group about?" rows="2"></textarea></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal('createGroupModal')">Cancel</button><button type="submit" class="btn btn-primary">Create Group</button></div></form></div></div>
+  <div class="modal-overlay" id="joinGroupModal"><div class="modal modal-sm"><div class="modal-drag-handle"></div><div class="modal-header"><h3>🔗 Join Group</h3><button class="modal-close" onclick="closeModal('joinGroupModal')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="joinGroupForm"><div class="form-group"><label>Invite Code</label><input type="text" id="inviteCodeInput" placeholder="e.g., A1B2C3D4" required maxlength="8" class="invite-code-input"/></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal('joinGroupModal')">Cancel</button><button type="submit" class="btn btn-primary">Join Group</button></div></form></div></div>
+  <div class="modal-overlay" id="addSharedHabitModal"><div class="modal modal-sm"><div class="modal-drag-handle"></div><div class="modal-header"><h3>🤝 Share a Habit</h3><button class="modal-close" onclick="closeModal('addSharedHabitModal')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="addSharedHabitForm"><input type="hidden" id="sharedHabitGroupId"/><div class="form-group"><label>Habit Name</label><input type="text" id="sharedHabitName" placeholder="e.g., Daily Meditation" required/></div><div class="form-group"><label>Description</label><textarea id="sharedHabitDesc" placeholder="Describe the habit..." rows="2"></textarea></div><div class="form-row"><div class="form-group"><label>Frequency</label><select id="sharedHabitFreq"><option value="daily">Daily</option><option value="weekly">Weekly</option></select></div><div class="form-group"><label>Category</label><select id="sharedHabitCat"><option value="health">🏃 Health</option><option value="learning">📚 Learning</option><option value="productivity">💼 Productivity</option><option value="mindfulness">🧘 Mindfulness</option><option value="social">👥 Social</option><option value="other">📌 Other</option></select></div></div><div class="form-group"><label>Group Milestone (days)</label><input type="number" id="sharedHabitMilestone" value="21" min="3" max="365"/></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal('addSharedHabitModal')">Cancel</button><button type="submit" class="btn btn-primary">Share Habit</button></div></form></div></div>
+  <div class="modal-overlay" id="createChallengeModal"><div class="modal modal-sm"><div class="modal-drag-handle"></div><div class="modal-header"><h3>🏆 New Challenge</h3><button class="modal-close" onclick="closeModal('createChallengeModal')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="createChallengeForm"><input type="hidden" id="challengeGroupId"/><div class="form-group"><label>Challenge Name</label><input type="text" id="challengeName" placeholder="e.g., 7-Day Meditation" required/></div><div class="form-group"><label>Description</label><textarea id="challengeDesc" placeholder="What's the challenge about?" rows="2"></textarea></div><div class="form-group"><label>Duration (days)</label><input type="number" id="challengeDays" value="7" min="3" max="90"/></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal('createChallengeModal')">Cancel</button><button type="submit" class="btn btn-primary">Start Challenge</button></div></form></div></div>
+
+  <!-- Notification Panel -->
+  <div class="notif-panel-overlay" id="notifPanelOverlay" onclick="closeNotifPanel()"></div>
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-panel-header">
+      <h3>🔔 Notifications</h3>
+      <div class="notif-panel-actions">
+        <button class="notif-mark-all" id="notifMarkAllBtn" onclick="markAllRead()">Mark all read</button>
+        <button class="notif-panel-close" onclick="closeNotifPanel()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+    </div>
+    <div class="notif-panel-body" id="notifPanelBody">
+      <div class="notif-empty"><div class="notif-empty-icon">🔔</div><div class="notif-empty-text">No notifications yet</div><div class="notif-empty-sub">Complete habits to earn achievements!</div></div>
+    </div>
+  </div>
+
+  <div class="xp-popup" id="xpPopup">+25 XP</div>
+  <input type="file" id="importFileInput" accept=".json" style="display:none"/>
+  <div class="toast-container" id="toastContainer"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="pwa-install-banner" id="pwaInstallBanner">
+    <div class="pwa-install-content">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </div>
+      <div>
+        <strong>Install HabitFlow</strong><br>
+        <small>Add to home screen for the best experience</small>
+      </div>
+    </div>
+    <div class="pwa-install-actions">
+      <button class="btn btn-ghost btn-sm" id="pwaDismiss">Later</button>
+      <button class="btn btn-primary btn-sm" id="pwaInstall">Install</button>
+    </div>
+  </div>
+  <script src="ai-ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
