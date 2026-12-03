@@ -157,3 +157,11 @@ This project includes a Render Blueprint file: render.yaml.
 Notes:
 - The server already uses process.env.PORT.
 - Data is persisted in local JSON files under data/, which is ephemeral on many free cloud instances.
+- render.yaml has Render generate a `JWT_SECRET` for the service.
+
+## Configuration and data
+
+- `JWT_SECRET` signs login tokens. Set it in the environment (Render generates one from render.yaml). Without it, the
+  server makes a random secret for each run, so everyone is signed out when it restarts.
+- The files in `data/` hold real users (emails, password hashes), habits, notifications and settings. The app creates
+  them on first run, and `.gitignore` keeps them out of git: never commit them.
