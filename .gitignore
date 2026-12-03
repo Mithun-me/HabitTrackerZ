@@ -1,0 +1,8 @@
+# dependencies and local secrets
+node_modules/
+.env
+
+# runtime data: the app creates these JSON files on first run and writes users, habits,
+# notifications and settings into them, so they must never be committed
+HabitTracker/data/*.json
+!HabitTracker/data/.gitkeep

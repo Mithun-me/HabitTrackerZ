@@ -4,7 +4,12 @@ const path = require('path');
 
 const DATA_DIR = path.join(__dirname, '..', '..', 'data');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
-const SECRET = 'habitflow-jwt-secret-2024-v1'; // In production, use env var
+// The token signing secret comes from the environment. Without one (local development), a random secret is
+// made for this run, so tokens stop working after a restart; set JWT_SECRET to keep sessions across restarts.
+const SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
+if (!process.env.JWT_SECRET) {
+  console.warn('JWT_SECRET is not set: using a random secret for this run (sessions end when the server restarts).');
+}
 
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 
